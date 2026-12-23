@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Neon Tide — A Solara Bay Crime Story</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b1026'/%3E%3Ctext x='16' y='24' font-size='20' text-anchor='middle' fill='%23ff3d9a' font-family='Arial Black'%3EN%3C/text%3E%3C/svg%3E"
+    />
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <!-- ============ HUD ============ -->
+    <div id="hud" class="hidden">
+      <div id="hud-left">
+        <div id="money">$250</div>
+        <div id="health-wrap">
+          <div id="health-fill"></div>
+          <span id="health-num">100</span>
+        </div>
+        <div id="weapon-box">
+          <span id="weapon-name">Solara 9</span>
+          <span id="weapon-ammo">12 / 12</span>
+        </div>
+      </div>
+
+      <div id="hud-right">
+        <div id="stars"></div>
+        <div id="minimap-wrap">
+          <canvas id="minimap" width="210" height="210"></canvas>
+          <div id="clock">16:48</div>
+        </div>
+        <div id="car-box" class="hidden">
+          <span id="car-speed">0</span><small>km/h</small>
+          <span id="car-name"></span>
+        </div>
+      </div>
+
+      <div id="objective" class="hidden">
+        <div id="obj-title"></div>
+        <div id="obj-text"></div>
+        <div id="obj-dist"></div>
+      </div>
+
+      <div id="prompt" class="hidden"></div>
+      <div id="toast"></div>
+      <div id="banner" class="hidden">
+        <div id="banner-title"></div>
+        <div id="banner-sub"></div>
+      </div>
+      <div id="crosshair" class="hidden"></div>
+      <div id="reload-tip" class="hidden">RELOADING</div>
+      <div id="hint">
+        WASD move · Mouse look · LMB shoot · RMB aim · R melee · Space jump/handbrake · F car · E interact · Tab missions · Esc pause
+      </div>
+    </div>
+    <div id="hurt"></div>
+
+    <!-- ============ START SCREEN ============ -->
+    <div id="start-screen">
+      <div class="start-inner">
+        <div class="kicker">SOLARA BAY · SUN · NEON · CRIME</div>
+        <h1>NEON<span>TIDE</span></h1>
+        <p class="tagline">
+          Rico Vega is back in Solara Bay with $250 and a bad reputation. Run jobs for Marisol, Dex and Tito,
+          dodge the cops, and take the bay one block at a time.
+        </p>
+
+        <div class="controls-card">
+          <div class="controls-col">
+            <h3>ON FOOT</h3>
+            <ul>
+              <li><b>W A S D</b><span>Move</span></li>
+              <li><b>Mouse</b><span>Look / aim</span></li>
+              <li><b>Left click</b><span>Shoot / punch</span></li>
+              <li><b>Right click</b><span>Aim (zoom)</span></li>
+              <li><b>Space</b><span>Jump</span></li>
+              <li><b>Shift</b><span>Sprint</span></li>
+              <li><b>R</b><span>Melee punch / reload</span></li>
+              <li><b>1 2 3 · Q</b><span>Fists · pistol · SMG</span></li>
+            </ul>
+          </div>
+          <div class="controls-col">
+            <h3>DRIVING &amp; WORLD</h3>
+            <ul>
+              <li><b>W / S</b><span>Gas / brake &amp; reverse</span></li>
+              <li><b>A / D</b><span>Steer</span></li>
+              <li><b>Space</b><span>Handbrake</span></li>
+              <li><b>F</b><span>Enter / exit / steal car</span></li>
+              <li><b>E</b><span>Start mission / interact</span></li>
+              <li><b>Tab or M</b><span>Mission list</span></li>
+              <li><b>Esc</b><span>Pause</span></li>
+              <li><b>Arrow keys</b><span>Turn camera (no mouse lock)</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <button id="start-btn" disabled>Building Solara Bay…</button>
+        <p class="small">
+          The game locks your mouse when you click Start. Press Esc to pause. Nothing here is connected to the internet.
+        </p>
+      </div>
+    </div>
+
+    <!-- ============ PAUSE ============ -->
+    <div id="pause-screen" class="overlay hidden">
+      <div class="panel">
+        <h2>PAUSED</h2>
+        <p class="sub" id="pause-sub">Take a breath. Solara Bay will wait.</p>
+        <div class="pause-buttons">
+          <button id="resume-btn" class="btn primary">Resume</button>
+          <button id="missions-btn2" class="btn">Mission List</button>
+          <button id="abandon-btn" class="btn danger">Abandon Mission</button>
+        </div>
+        <p class="small">WASD move · Mouse look · LMB shoot · RMB aim · R melee · F enter/exit car · E interact · Tab mission list</p>
+      </div>
+    </div>
+
+    <!-- ============ MISSION LIST ============ -->
+    <div id="missions-screen" class="overlay hidden">
+      <div class="panel wide">
+        <h2>STORY MISSIONS</h2>
+        <p class="sub">Yellow mission markers show where the next job starts. Walk up and press <b>E</b>.</p>
+        <div id="mission-list"></div>
+        <div id="side-stats"></div>
+        <p class="small">Press Tab or Esc to close</p>
+      </div>
+    </div>
+
+    <!-- ============ DEATH ============ -->
+    <div id="dead-screen" class="overlay hidden">
+      <div class="panel dead">
+        <h2>WASTED</h2>
+        <p class="sub" id="dead-text">You got taken down. Solara General is patching you up…</p>
+      </div>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
