@@ -1,0 +1,17 @@
+{
+  "name": "neon-tide",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Neon Tide - a compact 3D open-world crime game set in Solara Bay (Three.js).",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "three": "^0.188.0",
+    "vite": "^8.4.5"
+  }
+}
